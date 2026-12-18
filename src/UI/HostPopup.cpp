@@ -94,6 +94,41 @@ void HostPopup::startHosting() {
     SteamworksBackend::create(m_currentLobbyType, MAX_USERS);
 }
 
+void HostPopup::onClose(CCObject*) {
+    CloseEvent(this).send();
+
+    // auto easedScaleAction = CCEaseOut::create(CCScaleTo::create(0.3, 0.0), 2.0);
+    // auto easedRotatedAction = CCEaseBackIn::create(CCRotateTo::create(0.3, 30));
+
+    // auto transformAction = CCSpawn::create(
+    //     easedScaleAction,
+    //     easedRotatedAction,
+    //     nullptr
+    // );
+
+    auto transformAction = CCSpawn::create(
+        CCEaseExponentialOut::create(CCScaleTo::create(0.30, 0.6, 0.0)),
+        // CCFadeTo::create(0.25, 0.0),
+        nullptr
+    );
+
+    auto killLayer = CallFuncExt::create([this] () {
+        this->removeFromParent();
+    });
+
+    auto s = CCSequence::create(
+        transformAction,
+        killLayer,
+        nullptr
+    );
+
+    this->setKeypadEnabled(false);
+    this->setTouchEnabled(false);
+    playClickSound();
+
+    this->m_mainLayer->runAction(s);
+}
+
 HostPopup* HostPopup::create() {
     auto ret = new HostPopup();
     if (ret->init()) {

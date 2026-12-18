@@ -65,10 +65,12 @@ void SteamworksBackend::create(ELobbyType lobbyType, uint8_t max) {
         log::error("NetManager is already hosting an instance");
         return;
     }
+    log::info("Waiting for CreateLobby(lobbyType: {}, max: {}) to finish...", fmt::underlying(lobbyType), max);
 
     SteamManager::get()->m_lobbyCreated = SteamMatchmaking()->CreateLobby(lobbyType, max);
+
+    SteamManager::get()->m_isInLobbyCallResult.Set(SteamManager::get()->m_lobbyCreated, SteamManager::get(), &SteamManager::onLobbyCreated);
     // net->m_steamBackend = new SteamworksBackend;
     // net->m_backend = net->m_steamBackend
-    log::info("Waiting for CreateLobby(lobbyType: {}, max: {}) to finish...", fmt::underlying(lobbyType), max);
     return;
 }

@@ -21,7 +21,7 @@ class SteamManager: public Singleton<SteamManager> {
         bool m_isSteamworksLoaded = false;
 
         SteamAPICall_t m_lobbyCreated;
-        // SteamAPICall_t m_lobbyJoined;
+        SteamAPICall_t m_lobbyJoined;
 
         CCallResult< SteamManager, LobbyCreated_t > m_isInLobbyCallResult;
         CCallResult< SteamManager, LobbyEnter_t > m_enterLobbyCallResult;

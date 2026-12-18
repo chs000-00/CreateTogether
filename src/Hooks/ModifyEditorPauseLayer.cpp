@@ -22,7 +22,7 @@ class $modify(ModifiedEditorPauseLayer, EditorPauseLayer) {
         auto menu = this->getChildByID("settings-menu");
         if (!menu) return true;
 
-        auto bg = NineSlice::create("geode.loader/GE_square01.png");
+        auto bg = NineSlice::create("geode.loader/GE_square03.png");
         bg->setContentSize({82.f, 26.f});
         bg->setLayout(SimpleRowLayout::create()
             ->setGap(4.f)
