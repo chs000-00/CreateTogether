@@ -25,6 +25,7 @@ $execute {
                 geode::log::info("Loaded without steamworks due to user configuration.");
             }
             else {
+                geode::log::info("Loaded steamworks successfully");
                 steamManager->m_isSteamworksLoaded = true;
             }
 
@@ -50,6 +51,9 @@ $execute {
             log::warn("enet failed yet dont-terminate-on-enet-initialize-failure was enabled. Continuing anyways.");
         }
     }
+
+
+    log::info("enet initialized fine");
     // _Init = (Init_t)GetProcAddress(steam, "SteamAPI_ISteamInput_Init");
     // _RunFrame = (RunFrame_t)GetProcAddress(steam, "SteamAPI_ISteamInput_RunFrame");
 }

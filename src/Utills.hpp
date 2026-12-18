@@ -41,6 +41,10 @@ std::string hashSteamNetworkingID(SteamNetworkingIdentity id);
 
 std::string convertLobbyResultToString(EResult res);
 
+inline void playClickSound() {
+    FMODAudioEngine::get()->playEffect("click_s13098.ogg"_spr);
+}
+
 // template <typename T> struct Ptr {
 //     T* inner;
 

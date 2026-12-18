@@ -24,6 +24,7 @@ bool HostPopup::init() {
                 .children(
                     Build<CCMenuItemToggler>::createToggle([this](CCMenuItemToggler* toggler) {
                         log::info("toggled invite! {}", toggler->isOn()); 
+                        playClickSound();
                         if (!toggler->isOn()) {
                             this->m_currentLobbyType = k_ELobbyTypeFriendsOnly;
                         } else {
@@ -40,6 +41,7 @@ bool HostPopup::init() {
                             "<cr>Note:</c> This setting <cy>only</c> applies for levels hosted with <cf>Steamworks</c>\nShould your friends be able to join you <cp>without a prior invite?</c>",
                             "ok"
                         )->show();
+                        playClickSound();
                     })
                 ).updateLayout(),
 
@@ -51,6 +53,7 @@ bool HostPopup::init() {
                 .children(
                     Build<CCMenuItemToggler>::createToggle([](CCMenuItemToggler* toggler) {
                         log::info("Toggled steamworks! {}", toggler->isOn()); 
+                        playClickSound();
                     }).scale(0.75),
                     Build<CCLabelBMFont>::create("Use Steamworks", "bigFont.fnt").scale(0.75),
                         Build<CCSprite>::createSpriteName(
@@ -62,6 +65,7 @@ bool HostPopup::init() {
                                 "<cd>Host using steam's built-in</c> <cf>p2p servers</c>.\nEnabling this setting means <cg>you are not required to port-forward</c>, and <cy>you can join via steam-invites</c>, <cr>however</c> only PC players with steam may join.",
                                 "ok"
                             )->show();
+                            playClickSound();
                         })
                 ).updateLayout()
 
@@ -76,6 +80,7 @@ bool HostPopup::init() {
         1.4f
     ).intoMenuItem([this] {
             startHosting();
+            playClickSound();
         }) // returns Build<CCMenuItemSpriteExtra>
     .intoNewParent(CCMenu::create()) // returns Build<CCMenu>
     .parentAtPos(m_mainLayer, Anchor::Bottom, {0, 25});
@@ -106,18 +111,9 @@ void HostPopup::show() {
         auto scene = CCDirector::sharedDirector()->m_pRunningScene;
         if (this->m_scene) {
             scene = static_cast<CCScene*>(this->m_scene);
-        } else {
-            int highestZChild;
-            if (scene->CCScene::getHighestChildZ() + 1 >= 105) {
-                highestZChild = scene->CCScene::getHighestChildZ() + 1;
-            } else {
-                highestZChild = 105;
-            }
-            this->m_ZOrder = highestZChild;
         }
-        if (!this->m_ZOrder) {
-            this->m_ZOrder = 105;
-        }
+
+        this->setZOrder(scene->CCScene::getHighestChildZ());
         scene->addChild(this);
 
     } else {
@@ -149,21 +145,11 @@ void HostPopup::show() {
 
         if (this->m_scene) {
             scene = static_cast<CCScene *>(this->m_scene);
-        } else {
-            int highestZChild;     
-
-            if (scene->getHighestChildZ() + 1 >= 105) {
-                highestZChild = scene->getHighestChildZ() + 1;
-            } else {
-                highestZChild = 105;
-            }
-            this->m_ZOrder = highestZChild;
-
         }
 
-        if (!this->m_ZOrder) {
-            this->m_ZOrder = 105;
-        }
+        this->setZOrder(scene->CCScene::getHighestChildZ() + 1);
+
+        // log::debug("asd {}" , scene->CCScene::getHighestChildZ() + 1);
 
         scene->addChild(this);
         this->setOpacity(0); // Hide the FLAlertLayer

@@ -1,5 +1,6 @@
 #include "SteamworksBackend.hpp"
 #include <Networking/NetManager.hpp>
+#include <Networking/SteamManager.hpp>
 
 void SteamworksBackend::sendMessageToLobby(flatbuffers::Offset<CTSerialize::MessageHeader> out) {
 
@@ -65,7 +66,7 @@ void SteamworksBackend::create(ELobbyType lobbyType, uint8_t max) {
         return;
     }
 
-    SteamMatchmaking()->CreateLobby(lobbyType, max);
+    SteamManager::get()->m_lobbyCreated = SteamMatchmaking()->CreateLobby(lobbyType, max);
     // net->m_steamBackend = new SteamworksBackend;
     // net->m_backend = net->m_steamBackend
     log::info("Waiting for CreateLobby(lobbyType: {}, max: {}) to finish...", fmt::underlying(lobbyType), max);
